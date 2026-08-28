@@ -1,5 +1,3 @@
-# Authentication & Authorization
-
 ## Overview
 
 Authentication and authorization are separate concerns.
