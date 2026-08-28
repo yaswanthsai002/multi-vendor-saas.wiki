@@ -1,7 +1,3 @@
-# 1. Home
-
-Replace the current **Home** page with:
-
 # Multi-Vendor SaaS
 
 A multi-vendor commerce platform that enables customers to discover and purchase products through a shared marketplace while giving vendors the ability to operate their own independent storefront.
