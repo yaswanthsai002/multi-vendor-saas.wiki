@@ -1,196 +1,265 @@
+# 2. Product & Vision
+
 # Product & Vision
-
-## The Product
-
-This project is a **multi-vendor commerce platform that combines shared marketplace capabilities with the ability for vendors to operate their own storefronts**.
-
-The platform provides the underlying commerce infrastructure required to operate an online business, allowing vendors to focus on managing their products, inventory, and orders instead of building and maintaining the complete technical foundation themselves.
-
-Customers can discover products through a shared marketplace, interact with individual stores, and purchase products through the platform.
-
-The product is intentionally being developed as a focused proof of concept rather than an attempt to recreate the scale or feature set of large e-commerce platforms.
-
----
 
 ## The Problem
 
-Establishing an online commerce presence requires more than simply displaying products.
+Building a marketplace and building a vendor storefront are often treated as two separate products.
 
-A vendor may need to manage:
+A traditional marketplace focuses on shared discovery:
 
-- Product catalogs
-- Inventory
-- Customer orders
-- Authentication and customer accounts
-- Storefront experiences
-- Backend infrastructure
-- Data storage
-- Deployment and ongoing maintenance
+```text
+Customer
+    ↓
+Marketplace
+    ↓
+Products from multiple vendors
+```
 
-For smaller businesses or vendors, building and maintaining this infrastructure independently may require technical expertise, time, and resources that they would rather invest in their core business.
+A storefront platform focuses on helping individual businesses create their own commerce presence:
 
-This platform aims to provide shared commerce infrastructure that reduces the amount of technology vendors need to build and operate themselves.
+```text
+Customer
+    ↓
+Brand / Storefront
+    ↓
+Products from one business
+```
 
-The goal is not to assume that every vendor has the same problem, but to explore a platform model that can support businesses looking for a simpler way to establish and operate an online commerce presence.
+This project explores a model that supports both experiences on top of a shared platform foundation.
 
----
+The goal is not to build a clone of an existing marketplace or storefront platform.
 
-## Who It Is For
-
-### Vendors and Businesses
-
-The primary users of the platform are vendors or businesses that want to sell products online.
-
-Depending on their needs, a vendor can participate in the shared marketplace experience or, as the platform evolves, operate a more independent branded storefront.
-
-Vendors use the platform to manage their stores, products, inventory, and orders.
-
-### Customers
-
-Customers use the platform to discover products and stores, manage their carts, place orders, and review products they have purchased.
-
-The platform should support both broad product discovery across vendors and direct interaction with individual stores.
-
-### Platform Administrators
-
-Platform administrators manage the platform itself and are responsible for operational activities such as vendor onboarding and platform-level management.
-
-Administrators are platform operators rather than the primary customers of the product.
+The goal is to design a commerce platform where vendors can participate in a shared marketplace while also having the ability to operate an independent storefront.
 
 ---
 
-## Product Model
+## Product Direction
 
-The long-term product direction combines two complementary experiences.
+The platform consists of two commerce channels.
 
 ### Shared Marketplace
 
-The shared marketplace provides a common discovery and shopping experience where products from multiple vendors can be presented through the same platform.
+The marketplace is the shared discovery and commerce environment.
 
-Customers can browse across vendors while still accessing vendor-specific store pages.
+Customers can:
 
-Conceptually:
+* browse products from multiple vendors
+* search and filter products
+* add products from different vendors to the same marketplace cart
+* complete a single checkout
+* view a single parent order containing the purchased items
 
-```text
-platform.com
-````
+The marketplace is product-centric.
 
-A vendor can also have a store-specific page within the shared platform:
-
-```text
-platform.com/stores/vendor-a
-```
-
-This provides a simpler path for vendors that do not require an independently branded storefront.
-
-### Independent Branded Storefront
-
-Some vendors may prefer a more independent brand experience.
-
-The platform can evolve to support dedicated storefronts while continuing to use the same underlying commerce infrastructure.
-
-Possible forms could include:
-
-```text
-vendor-a.platform.com
-```
-
-or eventually:
-
-```text
-shop.vendor-domain.com
-```
-
-A dedicated storefront could later support capabilities such as:
-
-* Custom branding
-* Store-specific themes or layouts
-* Vendor-specific navigation
-* Dedicated subdomains
-* Custom domains
-
-The exact level of storefront customization is intentionally outside the current POC.
-
-### A Unified Platform, Different Experiences
-
-Shared marketplace participation and independent storefronts should not represent fundamentally different types of vendors or commerce systems.
-
-A vendor remains part of the same platform and operates on the same underlying commerce model.
-
-The difference is primarily in **how the store and its products are presented to customers**.
-
-Conceptually:
-
-```text
-                         Platform
-                            │
-             ┌──────────────┴──────────────┐
-             │                             │
-     Shared Marketplace             Independent Storefront
-             │                             │
-       Default experience             Optional experience
-             │                             │
-             └──────────── Vendor ─────────┘
-```
-
-The current POC will implement the simpler shared platform experience, including vendor-specific store pages. Independent branded storefronts, subdomains, and custom domains are part of the platform's future evolution.
+Customers are not required to understand the internal vendor structure to complete a purchase.
 
 ---
 
-## Product Principles
+### Independent Vendor Storefront
 
-### Shared Infrastructure, Vendor Independence
+A vendor may optionally operate one independent storefront.
 
-The platform provides common commerce infrastructure while allowing vendors to independently manage their stores, products, inventory, and orders.
+The storefront is associated directly with the vendor.
 
-### Progressive Complexity
+```text
+Vendor
+    └── Storefront (optional)
+```
 
-The product starts with a focused and constrained implementation rather than attempting to reproduce the capabilities of large e-commerce platforms from the beginning.
+The storefront contains products belonging to that vendor.
 
-Complexity should be introduced when it solves an actual product or engineering problem.
+It represents an additional customer-facing channel rather than a separate vendor identity.
 
-### Designed for Evolution
+For the POC, storefronts are expected to use vendor-specific subdomains.
 
-The current POC establishes clear domain boundaries that can support future capabilities without prematurely implementing them.
+Conceptually:
 
-Potential areas of future evolution include:
+```text
+vendor-name.platform-domain.com
+```
 
-* Multiple stores and storefront experiences
-* Product variants and configuration
-* Role-based access control
-* Custom roles and permissions
-* Vendor memberships
-* Dedicated storefront domains
-* Payments and payouts
-* Advanced notifications
-* Analytics and reporting
+Support for custom domains is future scope.
 
-Designing for evolution does not mean building abstractions for every possible future requirement.
+The exact storefront implementation model, including layout customization, themes, templates, and vendor-specific branding controls, is intentionally not yet defined.
 
-### Unified Customer Experience
+The platform should remain extensible toward those capabilities without prematurely building a storefront engine.
 
-The platform should support discovery and shopping across vendors while preserving the ability for customers to interact directly with individual stores.
+---
 
-The marketplace and storefront experiences should complement each other rather than operate as disconnected systems.
+## Shared Product Foundation
+
+Marketplace and storefront experiences are built around the same underlying platform identity.
+
+A customer does not need separate accounts for:
+
+* the marketplace
+* Vendor A's storefront
+* Vendor B's storefront
+* Vendor C's storefront
+
+The same authenticated identity is recognized across the platform.
+
+Conceptually:
+
+```text
+                    Platform Identity
+                           │
+          ┌────────────────┼────────────────┐
+          │                │                │
+     Marketplace      Storefront A      Storefront B
+```
+
+Authentication is platform-level.
+
+The current shopping context determines which cart and commerce flow the customer is interacting with.
+
+---
+
+## Product Visibility
+
+A vendor controls where a product is available.
+
+A product can be:
+
+```text
+MARKETPLACE_ONLY
+STOREFRONT_ONLY
+BOTH
+HIDDEN
+```
+
+This allows marketplace participation and storefront presentation to evolve independently.
+
+For example:
+
+```text
+Product A
+→ Marketplace only
+
+Product B
+→ Vendor storefront only
+
+Product C
+→ Marketplace + storefront
+
+Product D
+→ Hidden
+```
+
+The exact persistence representation will be decided during schema design.
+
+The business behavior is what is currently fixed.
+
+---
+
+## Core Product Principles
+
+### One platform, multiple commerce channels
+
+The marketplace and storefront are not separate products with separate user systems.
+
+They are different customer-facing channels built on the same platform.
+
+---
+
+### Vendor-centric ownership
+
+Products belong directly to vendors.
+
+```text
+Vendor
+    └── Products
+```
+
+The platform does not introduce an intermediate `Store` entity in the POC.
+
+A business entity should exist only when it has meaningful responsibilities, lifecycle, and rules.
+
+The previous `Vendor → Store → Product` model introduced an unnecessary layer for the current product direction.
+
+---
+
+### Shared identity
+
+A user can interact with multiple areas of the platform using one identity.
+
+This includes:
+
+* customer experiences
+* vendor capabilities
+* administrative capabilities
+* marketplace
+* vendor storefronts
+
+Authorization determines what the user is allowed to do.
+
+---
+
+### Marketplace simplicity
+
+A marketplace customer should see a straightforward commerce flow:
+
+```text
+Discover
+    ↓
+Add to Cart
+    ↓
+Checkout
+    ↓
+Order
+```
+
+A customer should not be forced to understand internal vendor order segmentation.
+
+A marketplace checkout creates one parent order containing the relevant order items.
+
+---
+
+### Extensibility without premature abstraction
+
+The product intentionally leaves room for future storefront capabilities.
+
+However, the POC will not prematurely build:
+
+* a page builder
+* a storefront engine
+* a theme marketplace
+* arbitrary layout configuration
+* visual drag-and-drop editing
+* custom domain infrastructure
+
+Those capabilities will only be designed when there is a concrete product direction for them.
 
 ---
 
 ## Long-Term Vision
 
-The long-term goal is to evolve the project from a focused multi-vendor commerce POC into a flexible commerce platform capable of supporting both shared marketplace experiences and vendor-specific storefronts.
+The long-term direction is a commerce platform with:
 
-As the product evolves, additional commerce capabilities, access control, operational tooling, and infrastructure improvements can be introduced based on real requirements.
+```text
+                     Platform
+                         │
+          ┌──────────────┴──────────────┐
+          │                             │
+      Marketplace                  Vendor Commerce
+                                        │
+                                   Storefront
+```
 
-The immediate goal, however, is to build a solid and understandable foundation first.
+Potential future evolution includes:
 
-The project prioritizes:
+* vendor-specific branding
+* storefront templates
+* layout variations
+* custom domains
+* more advanced product presentation controls
+* richer analytics
+* inventory management
+* fulfillment workflows
+* payment integrations
+* additional commerce channels
 
-* Clear domain modeling
-* Well-defined system boundaries
-* Reliable core commerce workflows
-* Maintainable architecture
-* Incremental evolution over premature complexity
+The POC is not attempting to build all of this.
 
-The objective is not to build a clone of Amazon, Flipkart, Shopify, or any other large platform.
-
-It is to design and implement a credible multi-vendor commerce system while progressively exploring the engineering problems that emerge as the product evolves.
+Its purpose is to establish the core product and engineering foundation correctly enough that future capabilities can evolve from it.
