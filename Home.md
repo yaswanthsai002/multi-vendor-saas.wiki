@@ -1,104 +1,86 @@
+# 1. Home
+
+Replace the current **Home** page with:
+
 # Multi-Vendor SaaS
 
-> A full-stack multi-vendor commerce platform where vendors can operate stores and sell products, while customers can discover products, manage carts, place orders, and interact with multiple vendors through a unified platform.
+A multi-vendor commerce platform that enables customers to discover and purchase products through a shared marketplace while giving vendors the ability to operate their own independent storefront.
 
-## Overview
+The platform is designed around a shared identity and commerce foundation rather than separate applications for every vendor. Customers can use the same account across the marketplace and vendor storefronts, while vendors manage their products and platform presence from a centralized vendor experience.
 
-This project explores the design and implementation of a multi-vendor commerce platform intended to help vendors establish an online presence without building and maintaining their own commerce infrastructure.
+The current implementation focuses on building a production-oriented POC with a clear domain model, explicit architectural boundaries, and room for future storefront evolution.
 
-The platform brings together three primary actors:
+## Product Direction
 
-- **Admins** manage the platform and vendor onboarding.
-- **Vendors** operate stores, manage products and inventory, and handle incoming orders.
-- **Customers** discover products, manage carts, place orders, and review purchased products.
+The platform has two primary commerce channels:
 
-The project is being developed as a focused POC with a deliberately constrained scope. The goal is not to recreate a large e-commerce platform, but to build a solid foundation that can gradually evolve into a more capable product while exploring real-world full-stack engineering concerns.
+### Marketplace
 
-## Current Status
+A shared marketplace where customers can discover and purchase products from multiple vendors.
 
-**Status:** Active development
+A marketplace cart may contain products from multiple vendors, and checkout creates a single parent order containing the purchased items.
 
-The project foundation is complete, including:
+### Vendor Storefront
 
-- pnpm monorepo setup
-- Next.js frontend
-- Node.js + Express.js API
-- PostgreSQL
-- Drizzle ORM
-- Docker-based local database
-- ESLint and Prettier
-- Git hooks and quality checks
-- CI workflow for quality checks and builds
+A vendor may optionally operate one independent storefront.
 
-**Current focus:** Consolidating product and engineering decisions before implementing the domain model and database schema.
+The storefront represents an additional commerce channel for the vendor rather than a replacement for the shared marketplace.
 
-## Architecture at a Glance
+A vendor's products may appear:
 
-```text
-┌──────────────────────────┐
-│         apps/web         │
-│                          │
-│     Next.js + React      │
-└─────────────┬────────────┘
-              │
-              │ HTTP / SSE
-              ▼
-┌──────────────────────────┐
-│         apps/api         │
-│                          │
-│   Node.js + Express.js   │
-└─────────────┬────────────┘
-              │
-              │ Drizzle ORM
-              ▼
-┌──────────────────────────┐
-│       PostgreSQL         │
-│                          │
-│   Docker for local dev   │
-└──────────────────────────┘
-````
+* only in the marketplace
+* only in the vendor storefront
+* in both
+* or remain hidden from customer-facing channels
 
-### Repository Structure
+For the POC, storefronts are addressed through vendor-specific subdomains.
 
-```text
-multi-vendor-saas/
-│
-├── apps/
-│   ├── web/        # Next.js frontend
-│   └── api/        # Express.js backend
-│
-├── packages/
-│   └── db/         # Drizzle schema, migrations and database access
-│
-├── .github/        # GitHub Actions and repository automation
-│
-├── docker-compose.yml
-├── pnpm-workspace.yml
-└── package.json
-```
+The detailed implementation and customization model for storefronts is intentionally not yet defined.
 
-## Documentation
+## Current Product Status
 
-This Wiki captures the product, architecture, engineering decisions, and implementation approach for the project.
+The project foundation has been established.
 
-## Documentation
+Completed work includes:
 
-- **[Product & Vision](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Product-&-Vision)** — The problem, product direction, marketplace and storefront strategy, and long-term vision.
-- **[POC Scope](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/POC-Scope)** — What is included in the current implementation and what has been intentionally deferred.
-- **[Users, Roles & Identity](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Users,-Roles-&-Identity)** — How platform users, customers, vendors, administrators, and multiple roles are modeled.
-- **[Domain Model](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Domain-Model)** — Core business entities, their responsibilities, and their relationships.
-- **[Order & Checkout Lifecycle](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Order-&-Checkout-Lifecycle)** — Cart validation, atomic checkout, stock handling, order creation, product snapshots, retries, and idempotency.
-- **[Authentication & Authorization](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Authentication-&-Authorization)** — Authentication methods, identity handling, role-based authorization, and resource ownership checks.
-- **[Architecture & Technical Direction](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Architecture-&-Technical-Direction)** — Monorepo structure, application boundaries, technology choices, database direction, real-time communication, storage, and deployment strategy.
-- **[Development Roadmap](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Development-Roadmap)** — Development phases, implementation order, and current project progress.
-- **[Future Scope & Evolution](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Future-Scope-&-Evolution)** — Product features, architectural capabilities, and infrastructure intentionally deferred beyond the current POC.
+* pnpm monorepo setup
+* frontend and API applications
+* shared database package
+* PostgreSQL development environment using Docker
+* Drizzle ORM and migration setup
+* repository tooling
+* linting and formatting
+* Git hooks
+* CI workflow
+* initial product and domain documentation
 
-## Current Milestone
+The next phase focuses on:
 
-**Current focus:** Product and engineering decision consolidation.
+1. Brand identity
+2. Design system
+3. Screen inventory
+4. Screen design
+5. Database schemas
+6. Core API and application development
 
-The next implementation phase is:
+---
 
-> **Domain modeling and database design**
+# Documentation
 
-The objective is to establish the core entities, relationships, lifecycle rules, and database constraints before implementing application features.
+## Product
+
+* **[Product & Vision](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Product-&-Vision)** — The problem, product direction, commerce channels, and long-term vision.
+* **[POC Scope](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/POC-Scope)** — What is included in the current implementation and what has intentionally been deferred.
+
+## Domain
+
+* **[Users, Roles & Identity](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Users,-Roles-&-Identity)** — Shared identity, customer/vendor/admin roles, and role-specific profiles.
+* **[Domain Model](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Domain-Model)** — Core business entities, relationships, ownership, carts, products, storefronts, and reviews.
+* **[Order & Checkout Lifecycle](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Order-&-Checkout-Lifecycle)** — Cart handling, checkout, order creation, stock updates, and idempotency.
+* **[Authentication & Authorization](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Authentication-&-Authorization)** — Authentication boundaries and authorization rules across the platform.
+
+## Engineering
+
+* **[Architecture & Technical Direction](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Architecture-&-Technical-Direction)** — Application structure, technology choices, and technical boundaries.
+* **[Development Roadmap](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Development-Roadmap)** — Development milestones and current progress.
+* **[Future Scope & Evolution](https://github.com/yaswanthsai002/multi-vendor-saas/wiki/Future-Scope-&-Evolution)** — Product and architectural capabilities intentionally deferred beyond the current POC.
