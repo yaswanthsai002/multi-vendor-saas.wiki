@@ -1,5 +1,3 @@
-# Product & Vision
-
 ## The Problem
 
 Building a marketplace and building a vendor storefront are often treated as two separate products.
