@@ -1,5 +1,3 @@
-# Development Roadmap
-
 ## Overview
 
 The development roadmap prioritizes building a working vertical slice before adding complexity.
@@ -285,18 +283,62 @@ The next feature should be selected based on what provides the most meaningful p
 
 ---
 
-## Current Development Position
+# Next Milestone — Brand & Product Design
+
+Before implementing the primary application flows, the next phase is to establish a consistent product identity and design system.
+
+This includes:
+
+* application and brand name
+* logo direction
+* visual personality
+* typography
+* color system
+* light and dark themes
+* spacing and layout rules
+* component design
+* interaction and motion principles
+* asset strategy
+* application state design
+
+The output of this phase will be a strict design system and a complete screen inventory.
+
+---
+
+# Design Milestone — Screen Design
+
+Once the design system is established:
+
+1. identify every required application screen
+2. define screen responsibilities
+3. design customer-facing flows
+4. design vendor workflows
+5. design administrative workflows
+6. define responsive behavior
+7. define empty, loading, error, validation, success, and permission states
+
+The storefront UI and implementation model remain intentionally open until the broader design direction is established.
+
+---
+
+# Core Implementation Milestone
+
+After the design direction is established:
 
 ```text
-██████████ Foundation
-██████████ Documentation
-░░░░░░░░░░ Database & Domain
-░░░░░░░░░░ Authentication
-░░░░░░░░░░ Vendor Management
-░░░░░░░░░░ Store & Products
-░░░░░░░░░░ Customer Storefront
-░░░░░░░░░░ Cart & Checkout
-░░░░░░░░░░ Orders & Reviews
-░░░░░░░░░░ SSE
-░░░░░░░░░░ Deployment
+Database Schemas
+        ↓
+Authentication
+        ↓
+Authorization
+        ↓
+Customer / Marketplace APIs
+        ↓
+Vendor APIs
+        ↓
+Admin APIs
+        ↓
+Frontend Integration
 ```
+
+Implementation should proceed vertically through real product flows rather than attempting to build every backend capability before any usable application experience exists.
