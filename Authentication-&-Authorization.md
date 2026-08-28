@@ -381,3 +381,33 @@ The following are intentionally deferred:
 * Multi-user vendor organizations.
 * Enterprise identity providers.
 * Advanced account recovery flows.
+
+## Shared Platform Identity
+
+Authentication is platform-wide.
+
+A single authenticated identity is recognized across:
+
+* the marketplace
+* customer account areas
+* vendor areas
+* administrative areas
+* vendor storefronts
+
+A customer does not need to create a separate account for every vendor storefront.
+
+Conceptually:
+
+```text
+                    Platform Identity
+                           │
+         ┌─────────────────┼─────────────────┐
+         │                 │                 │
+    Marketplace       Storefront A       Storefront B
+```
+
+Authentication determines who the user is.
+
+Authorization determines what the user is allowed to do.
+
+The current shopping context must not create a separate identity system.
