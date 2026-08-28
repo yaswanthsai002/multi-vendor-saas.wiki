@@ -1,352 +1,244 @@
-# Future Scope & Evolution
+## Purpose
 
-## Overview
+The current POC establishes the core product and engineering foundation.
 
-The POC intentionally focuses on building a coherent and working multi-vendor commerce system.
+This page documents capabilities intentionally deferred beyond the immediate implementation.
 
-The following capabilities are not rejected. They are deliberately postponed.
+Deferred capabilities are not automatically planned features.
 
-They should be introduced only after the existing system provides a stable foundation or when a real product requirement justifies them.
-
----
-
-# Product Evolution
-
-## Product Variants
-
-Products may later support variants.
-
-For example:
-
-```text
-T-Shirt
-│
-├── Small
-├── Medium
-├── Large
-│
-├── Red
-├── Blue
-└── Black
-```
-
-Each variant may eventually have:
-
-* Independent price.
-* Independent stock.
-* SKU.
-* Variant-specific media.
-
-Variants and configurable product combinations are outside the POC.
+They should be revisited only when the product direction and requirements justify them.
 
 ---
 
-# Inventory Management
+# Storefront Evolution
 
-Stock currently exists directly on `Product`.
-
-Future inventory management may introduce:
-
-```text
-Product
-   │
-   ▼
-Inventory
-   │
-   ├── Stock movements
-   ├── Reservations
-   ├── Warehouses
-   └── Availability tracking
-```
-
-This would support more advanced commerce requirements.
-
----
-
-# Multi-Store Vendor Experience
-
-The schema supports multiple stores per vendor.
-
-The POC UI restricts vendors to one store.
-
-Future development may allow vendors to:
-
-* Create multiple stores.
-* Manage separate storefronts.
-* Operate different brands.
-* Operate stores across locations.
-* Manage different product catalogs.
-
----
-
-# Dedicated Storefront Domains
-
-Vendors may later receive dedicated storefront experiences.
-
-Possible forms include:
-
-```text
-vendor-a.platform.com
-```
-
-or:
-
-```text
-vendor-domain.com
-```
-
-The platform may support both:
-
-* Marketplace discovery.
-* Dedicated branded storefronts.
-
-The initial POC keeps the implementation simpler while preserving this product direction.
-
----
-
-# Vendor Organizations
-
-The current POC assumes a simple relationship between a user and vendor.
-
-Future vendor organizations may support multiple users.
+The current model establishes:
 
 ```text
 Vendor
-│
-├── Owner
-├── Store Manager
-├── Product Manager
-└── Order Manager
+    └── Storefront (0..1)
 ```
 
-This would introduce:
+The detailed storefront experience is intentionally not yet defined.
 
-```text
-User
-   │
-   ▼
-VendorMembership
-   │
-   ▼
-Vendor
-```
+Potential future capabilities include:
+
+* vendor-specific branding
+* storefront themes
+* layout variations
+* reusable storefront templates
+* configurable product presentation
+* custom navigation
+* custom landing pages
+* richer content sections
+* storefront-specific design controls
+
+The POC does not build a page builder or configurable storefront engine.
+
+Those abstractions should only be introduced after the product has a concrete requirement for them.
 
 ---
 
-# RBAC and Permissions
+# Custom Domains
 
-The current POC uses broad roles:
+The POC uses vendor-specific subdomains.
 
-```text
-CUSTOMER
-VENDOR
-ADMIN
-```
-
-Future authorization may introduce:
+Conceptually:
 
 ```text
-Roles
-   │
-   ▼
-Permissions
+vendor-name.platform-domain.com
 ```
 
-Potential capabilities include:
+A future evolution may support:
 
 ```text
-products:create
-products:update
-products:delete
-
-orders:view
-orders:update
-
-inventory:manage
-
-store:manage
+vendorbrand.com
 ```
 
-Custom roles and permissions may eventually be supported.
+Custom domain support introduces additional concerns such as:
+
+* domain verification
+* DNS configuration
+* SSL certificates
+* routing
+* domain ownership
+* security boundaries
+
+These concerns are intentionally outside the current POC.
 
 ---
 
-# Vendor Applications
+# Inventory
 
-The current POC allows administrators to onboard vendors.
+The POC stores stock directly on products.
 
-A future workflow may allow customers to apply to become vendors.
+Future inventory capabilities may include:
 
-For example:
+* inventory locations
+* warehouses
+* stock reservations
+* stock movements
+* inventory history
+* low-stock notifications
+* multi-location inventory
 
-```text
-Customer
-   │
-   ▼
-Vendor Application
-   │
-   ▼
-Admin Review
-   │
-   ├── Approved
-   └── Rejected
-```
-
-Approval would grant the appropriate vendor capability.
-
----
-
-# Authentication
-
-The POC supports:
-
-* Email and password.
-* Google Sign-In.
-
-Future authentication options may include:
-
-* Microsoft.
-* GitHub.
-* Other OAuth providers.
-* Enterprise identity providers.
-
-These should only be added when they provide actual product value.
+A dedicated inventory domain should not be introduced until stock management requires responsibilities beyond a simple product quantity.
 
 ---
 
 # Payments
 
-Payments are intentionally excluded from the POC.
+The POC does not integrate a real payment provider.
 
-Future payment support may introduce:
+Future work may include:
 
-```text
-Checkout
-   │
-   ▼
-Payment Provider
-   │
-   ├── Payment
-   ├── Refund
-   └── Payment Status
-```
+* payment intents
+* payment confirmation
+* payment failures
+* refunds
+* webhook processing
+* reconciliation
+* provider abstraction
 
-Payment integration introduces additional concerns such as:
-
-* Payment confirmation.
-* Webhooks.
-* Refunds.
-* Failed payments.
-* Idempotency.
-* Reconciliation.
-
-These are intentionally deferred.
+Payment architecture should be designed around the selected provider and actual business requirements.
 
 ---
 
-# Seller Payouts
+# Shipping and Fulfillment
 
-The POC does not manage vendor payouts.
+Future capabilities may include:
 
-Future functionality may include:
+* shipping methods
+* shipping rates
+* fulfillment workflows
+* tracking
+* partial fulfillment
+* returns
+* delivery status
 
-* Vendor balances.
-* Platform fees.
-* Commission calculation.
-* Payout schedules.
-* Payment reconciliation.
-
-This becomes relevant only after payment processing exists.
-
----
-
-# Promotions
-
-Future commerce features may include:
-
-* Coupons.
-* Discounts.
-* Vendor promotions.
-* Platform-wide promotions.
-* Promotional pricing.
-
-These are intentionally excluded to keep initial checkout logic manageable.
+These are intentionally outside the initial order model.
 
 ---
 
-# Notifications
+# Promotions and Discounts
 
-The POC introduces SSE for selected real-time updates.
+Potential future features include:
 
-A broader notification system may later include:
+* coupon codes
+* percentage discounts
+* fixed discounts
+* product-specific promotions
+* vendor promotions
+* marketplace-wide campaigns
 
-* Email notifications.
-* In-app notifications.
-* Push notifications.
-* Notification preferences.
-* Notification history.
+A promotion engine is intentionally excluded from the POC because pricing rules can quickly become a separate domain.
+
+---
+
+# Search
+
+The POC may begin with database-backed search and filtering.
+
+Future evolution may include:
+
+* dedicated search infrastructure
+* full-text search
+* ranking
+* autocomplete
+* typo tolerance
+* facets
+* recommendations
+
+Search infrastructure should only be introduced when the product scale or search requirements justify it.
 
 ---
 
 # Analytics
 
-The POC does not include advanced analytics.
+Potential future analytics include:
 
-Future analytics may provide:
+### Vendor
 
-### Vendors
-
-* Sales performance.
-* Product performance.
-* Inventory insights.
-* Order trends.
+* product performance
+* sales performance
+* conversion metrics
+* customer behavior
 
 ### Platform
 
-* Vendor activity.
-* Customer behavior.
-* Platform growth.
-* Marketplace performance.
+* marketplace performance
+* vendor activity
+* product performance
+* operational metrics
 
-Analytics should be driven by real product requirements rather than added as dashboard decoration.
-
----
-
-# Search and Discovery
-
-The initial product browsing experience can later evolve toward:
-
-* Advanced filtering.
-* Full-text search.
-* Search indexing.
-* Product ranking.
-* Personalized discovery.
-* Recommendations.
-
-Recommendations are intentionally outside the initial POC.
+Analytics is intentionally outside the core transaction flow.
 
 ---
 
-# Scaling & Infrastructure
+# Multi-Region and Multi-Currency
 
-The initial architecture does not introduce distributed infrastructure.
+Potential future capabilities:
 
-Future scaling may include:
+* multiple currencies
+* region-specific pricing
+* localization
+* regional tax rules
+* region-specific catalogs
+
+These capabilities introduce significant domain complexity and are not part of the POC.
+
+---
+
+# Additional Commerce Channels
+
+The current product has two conceptual customer-facing channels:
 
 ```text
-CDN
-│
-Load Balancer
-│
-API Instances
-│
-Caching
-│
-Background Workers
-│
-Message Queue
-│
-Event Processing
+Marketplace
+Storefront
 ```
 
-Potential technologies and infrastructure should be chosen based on actual bottlenecks rather than assumptions.
+Future requirements may introduce additional channels or integrations.
+
+The current domain should remain adaptable without prematurely creating a generic channel framework.
+
+A generic abstraction should only be introduced when at least two or more real implementations require the same behavior.
+
+---
+
+# Architecture Evolution
+
+The project should evolve based on actual requirements.
+
+Future changes may include:
+
+* background job processing
+* caching
+* search infrastructure
+* object storage
+* CDN integration
+* event-driven workflows
+* observability
+* horizontal scaling
+
+These are not immediate requirements.
+
+The POC should first establish correct boundaries and complete core flows before introducing infrastructure complexity.
+
+---
+
+## Final rule
+
+The purpose of this project is not to predict every future feature.
+
+The purpose is to build a coherent foundation that can evolve when future requirements become real.
+
+Avoid adding:
+
+* entities
+* services
+* abstractions
+* infrastructure
+* configuration systems
+
+solely because they might be useful someday.
